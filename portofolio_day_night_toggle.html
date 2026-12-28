@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marl.io // Portofolio Siang & Malam</title>
+
+    <!-- Bootstrap 5.3 CSS via CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons via CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* =================================================================
+           1. DESIGN TOKENS — MODE SIANG (SKY & MEADOW) & MODE MALAM (MIDNIGHT STARLIGHT)
+        ================================================================= */
+        :root,
+        [data-bs-theme="light"] {
+            --bg-gradient: linear-gradient(180deg, #56CCF2 0%, #8ED6FF 36%, #E0F7FF 78%, #D4F5DD 100%);
+            --text-primary: #1E3A5F;
+            --text-secondary: #334E68;
+            --accent-primary: #0EA5E9;
+            --accent-primary-dark: #0284C7;
+            --accent-secondary: #22C55E;
+            --accent-secondary-dark: #16A34A;
+            --glass-bg: rgba(255, 255, 255, 0.86);
+            --glass-border: rgba(255, 255, 255, 0.94);
+            --nav-bg: rgba(255, 255, 255, 0.8);
+            --card-shadow: 0 18px 40px rgba(30, 58, 95, 0.08);
+            --card-shadow-hover: 0 24px 50px rgba(14, 165, 233, 0.18);
+            --chip-bg: rgba(14, 165, 233, 0.11);
+            --chip-color: #0284C7;
+            --chip-border: rgba(14, 165, 233, 0.22);
+            --chip-alt-bg: rgba(34, 197, 94, 0.12);
+            --chip-alt-color: #16A34A;
+            --chip-alt-border: rgba(34, 197, 94, 0.22);
+            --hill-back: #7ED957;
+            --hill-front: #56B847;
+            --meadow-zone-bg: linear-gradient(180deg, #56B847 0%, #3E9634 100%);
+            --input-bg: rgba(255, 255, 255, 0.95);
+            --input-border: rgba(30, 58, 95, 0.15);
+            --modal-bg: rgba(255, 255, 255, 0.97);
+            --zone-heading-color: #FFFFFF;
+            --zone-sub-color: rgba(255, 255, 255, 0.92);
+        }
+
+        [data-bs-theme="dark"] {
+            --bg-gradient: linear-gradient(180deg, #040714 0%, #09122B 38%, #101D42 75%, #0D1633 100%);
+            --text-primary: #F1F5F9;
+            --text-secondary: #94A3B8;
+            --accent-primary: #7DD3FC;
+            --accent-primary-dark: #38BDF8;
+            --accent-secondary: #FDE68A;
+            --accent-secondary-dark: #F59E0B;
+            --glass-bg: rgba(15, 23, 42, 0.72);
+            --glass-border: rgba(125, 211, 252, 0.2);
+            --nav-bg: rgba(9, 18, 43, 0.78);
+            --card-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+            --card-shadow-hover: 0 24px 52px rgba(125, 211, 252, 0.16);
+            --chip-bg: rgba(125, 211, 252, 0.12);
+            --chip-color: #7DD3FC;
+            --chip-border: rgba(125, 211, 252, 0.24);
+            --chip-alt-bg: rgba(196, 181, 253, 0.12);
+            --chip-alt-color: #C4B5FD;
+            --chip-alt-border: rgba(196, 181, 253, 0.24);
+            --hill-back: #0B192C;
+            --hill-front: #07101E;
+            --meadow-zone-bg: linear-gradient(180deg, #07101E 0%, #030712 100%);
+            --input-bg: rgba(15, 23, 42, 0.85);
+            --input-border: rgba(125, 211, 252, 0.22);
+            --modal-bg: rgba(11, 18, 36, 0.96);
+            --zone-heading-color: #F8FAFC;
+            --zone-sub-color: #94A3B8;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--text-primary);
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            transition: background 0.6s ease, color 0.4s ease;
+        }
+
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .text-accent { color: var(--accent-primary) !important; }
+        .text-accent-2 { color: var(--accent-secondary-dark) !important; }
+        [data-bs-theme="dark"] .text-accent-2 { color: var(--accent-secondary) !important; }
+        .text-deep { color: var(--text-primary) !important; }
+        .text-soft { color: var(--text-secondary) !important; }
+
+        /* =================================================================
+           2. LAYER LANGIT: SIANG (AWAN & MATAHARI) & MALAM (BINTANG & BULAN)
+        ================================================================= */
+        .sky-backdrop {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .day-layer,
+        .night-layer {
+            position: absolute;
+            inset: 0;
+            transition: opacity 0.65s ease;
+        }
+
+        [data-bs-theme="light"] .day-layer { opacity: 1; }
+        [data-bs-theme="light"] .night-layer { opacity: 0; }
+        [data-bs-theme="dark"] .day-layer { opacity: 0; }
+        [data-bs-theme="dark"] .night-layer { opacity: 1; }
+
+        /* Matahari */
+        .sun-glow {
+            position: absolute;
+            top: 38px;
+            right: 8%;
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 252, 224, 0.95) 0%, rgba(255, 243, 176, 0.48) 45%, transparent 72%);
+            filter: blur(4px);
+            animation: sunPulse 7s ease-in-out infinite alternate;
+        }
+
+        @keyframes sunPulse {
+            0% { transform: scale(1); opacity: 0.86; }
+            100% { transform: scale(1.08); opacity: 1; }
+        }
+
+        /* Awan Melayang */
+        .cloud-layer {
+            position: absolute;
+            will-change: transform;
+            transition: transform 0.25s ease-out;
+        }
+
+        .cloud-svg {
+            display: block;
+            filter: drop-shadow(0 12px 22px rgba(86, 170, 220, 0.22));
+            animation: driftCloud var(--duration, 38s) linear infinite;
+            animation-delay: var(--delay, 0s);
+        }
+
+        @keyframes driftCloud {
+            0% { transform: translateX(-18vw); }
+            50% { transform: translateX(6vw); }
+            100% { transform: translateX(-18vw); }
+        }
+
+        /* Bulan Sabit & Canvas Bintang */
+        #starfieldCanvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .crescent-moon {
+            position: absolute;
+            top: 72px;
+            right: 9%;
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            box-shadow: -22px 16px 0 0 #FEF9C3, -24px 18px 38px 4px rgba(254, 249, 195, 0.35);
+            transform: rotate(-18deg);
+            animation: moonFloat 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes moonFloat {
+            0% { transform: rotate(-18deg) translateY(0); }
+            100% { transform: rotate(-15deg) translateY(-10px); }
+        }
+
+        main, .navbar-floating-wrap, footer {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* =================================================================
+           3. NAVBAR MENGAMBANG + LOGO KUCING MELAMBAI + TOGGLE TEMA
+        ================================================================= */
+        .navbar-floating-wrap {
+            position: sticky;
+            top: 14px;
+            z-index: 1030;
+            padding: 0 12px;
+        }
+
+        .navbar-sky {
+            background: var(--nav-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--glass-border);
+            border-radius: 999px;
+            box-shadow: var(--card-shadow);
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0.55rem 1.2rem;
+            transition: background 0.45s ease, border-color 0.45s ease;
+        }
+
+        @media (max-width: 991.98px) {
+            .navbar-sky { border-radius: 24px; }
+        }
+
+        .brand-cat-badge {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--accent-primary), #38BDF8);
+            box-shadow: 0 6px 14px rgba(14, 165, 233, 0.32);
+            transition: transform 0.25s ease;
+        }
+        [data-bs-theme="dark"] .brand-cat-badge {
+            background: linear-gradient(135deg, #38BDF8, #818CF8);
+            box-shadow: 0 6px 18px rgba(125, 211, 252, 0.3);
+        }
+        .navbar-brand:hover .brand-cat-badge {
+            transform: scale(1.08);
+        }
+
+        /* Animasi Melambai Tangan Kucing */
+        .cat-paw-wave {
+            transform-origin: 27px 21px;
+            animation: wavePaw 1.8s ease-in-out infinite;
+        }
+        @keyframes wavePaw {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-22deg); }
+            50% { transform: rotate(10deg); }
+            75% { transform: rotate(-18deg); }
+        }
+
+        .nav-link {
+            color: var(--text-secondary) !important;
+            font-weight: 600;
+            font-size: 0.92rem;
+            padding: 0.45rem 1rem !important;
+            border-radius: 999px;
+            transition: all 0.25s ease;
+        }
+        .nav-link:hover {
+            color: var(--accent-primary) !important;
+            background: var(--chip-bg);
+        }
+        .nav-link.active {
+            color: #0F172A !important;
+            background: linear-gradient(135deg, #7DD3FC, #38BDF8);
+            box-shadow: 0 6px 14px rgba(56, 189, 248, 0.3);
+        }
+        [data-bs-theme="light"] .nav-link.active {
+            color: #FFFFFF !important;
+            background: linear-gradient(135deg, #0EA5E9, #38BDF8);
+        }
+
+        .clock-badge {
+            background: var(--chip-alt-bg);
+            color: var(--chip-alt-color);
+            border: 1px solid var(--chip-alt-border);
+            border-radius: 999px;
+            padding: 0.35rem 0.8rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+
+        .theme-toggle-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1.5px solid var(--glass-border);
+            background: var(--glass-bg);
+            color: var(--accent-primary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+            transition: transform 0.25s ease, background 0.35s ease, color 0.35s ease;
+            cursor: pointer;
+        }
+        .theme-toggle-btn:hover {
+            transform: rotate(18deg) scale(1.08);
+        }
+
+        /* =================================================================
+           4. KARTU GLASSMORPHISM, PROFIL & FOTO
+        ================================================================= */
+        .sky-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1.5px solid var(--glass-border);
+            border-radius: 24px;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.28s ease,
+                        border-color 0.28s ease,
+                        background 0.45s ease;
+        }
+
+        .sky-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--card-shadow-hover);
+            border-color: var(--accent-primary);
+        }
+
+        .profile-photo-frame {
+            width: 100%;
+            max-width: 170px;
+            aspect-ratio: 3 / 4;
+            border-radius: 1.25rem;
+            overflow: hidden;
+            border: 3px solid var(--glass-border);
+            box-shadow: 0 14px 30px rgba(15, 23, 42, 0.16);
+            flex-shrink: 0;
+            background: linear-gradient(135deg, #0EA5E9, #22C55E);
+        }
+
+        .profile-photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+        .sky-card:hover .profile-photo-frame img {
+            transform: scale(1.04);
+        }
+
+        /* Tombol */
+        .btn-accent {
+            background: linear-gradient(135deg, #0EA5E9, #38BDF8);
+            color: #FFFFFF;
+            font-weight: 700;
+            border: none;
+            border-radius: 999px;
+            padding: 0.78rem 1.6rem;
+            box-shadow: 0 10px 22px rgba(14, 165, 233, 0.3);
+            transition: all 0.2s ease;
+        }
+        .btn-accent:hover {
+            color: #FFFFFF;
+            transform: translateY(-2px);
+            box-shadow: 0 14px 28px rgba(14, 165, 233, 0.42);
+        }
+
+        .btn-accent-2 {
+            background: linear-gradient(135deg, #22C55E, #7ED957);
+            color: #FFFFFF;
+            font-weight: 700;
+            border: none;
+            border-radius: 999px;
+            padding: 0.78rem 1.6rem;
+            box-shadow: 0 10px 22px rgba(34, 197, 94, 0.3);
+            transition: all 0.2s ease;
+        }
+        .btn-accent-2:hover {
+            color: #FFFFFF;
+            transform: translateY(-2px);
+            box-shadow: 0 14px 28px rgba(34, 197, 94, 0.42);
+        }
+        [data-bs-theme="dark"] .btn-accent-2 {
+            background: linear-gradient(135deg, #38BDF8, #818CF8);
+            box-shadow: 0 10px 22px rgba(129, 140, 248, 0.3);
+        }
+
+        .btn-soft {
+            background: var(--glass-bg);
+            color: var(--text-primary);
+            font-weight: 700;
+            border: 1.5px solid var(--chip-border);
+            border-radius: 999px;
+            padding: 0.72rem 1.45rem;
+            transition: all 0.2s ease;
+        }
+        .btn-soft:hover {
+            color: var(--accent-primary-dark);
+            border-color: var(--accent-primary);
+            transform: translateY(-2px);
+        }
+        [data-bs-theme="dark"] .btn-soft:hover {
+            color: var(--accent-primary);
+        }
+
+        /* Filter Pill */
+        .filter-pill {
+            background: var(--glass-bg);
+            color: var(--text-secondary);
+            border: 1.5px solid var(--glass-border);
+            border-radius: 999px;
+            padding: 0.45rem 1.15rem;
+            font-weight: 600;
+            font-size: 0.88rem;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        .filter-pill:hover {
+            color: var(--accent-primary);
+            transform: translateY(-2px);
+        }
+        .filter-pill.active {
+            background: linear-gradient(135deg, #0EA5E9, #38BDF8);
+            color: #FFFFFF;
+            border-color: transparent;
+            box-shadow: 0 8px 18px rgba(14, 165, 233, 0.3);
+        }
+
+        /* Hero Typography */
+        .hero-title {
+            font-size: clamp(2.2rem, 5vw, 4.1rem);
+            line-height: 1.08;
+            letter-spacing: -0.025em;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .typewriter-cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1.05em;
+            background-color: var(--accent-primary);
+            vertical-align: middle;
+            margin-left: 4px;
+            animation: blink 0.85s steps(1) infinite;
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        /* Tech Chips */
+        .tech-chip {
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 0.28rem 0.7rem;
+            border-radius: 999px;
+            background: var(--chip-bg);
+            color: var(--chip-color);
+            border: 1px solid var(--chip-border);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        .tech-chip.alt {
+            background: var(--chip-alt-bg);
+            color: var(--chip-alt-color);
+            border-color: var(--chip-alt-border);
+        }
+
+        /* Banner Kartu Projek */
+        .project-banner {
+            height: 142px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .banner-laundry { background: linear-gradient(135deg, #0EA5E9 0%, #7DD3FC 100%); }
+        .banner-book    { background: linear-gradient(135deg, #10B981 0%, #6EE7B7 100%); }
+        .banner-calc    { background: linear-gradient(135deg, #F59E0B 0%, #FDE68A 100%); }
+        .banner-tts     { background: linear-gradient(135deg, #38BDF8 0%, #BAE6FD 100%); }
+        .banner-iot     { background: linear-gradient(135deg, #A78BFA 0%, #DDD6FE 100%); }
+        .banner-cpp     { background: linear-gradient(135deg, #FB7185 0%, #FECDD3 100%); }
+
+        .project-banner i {
+            font-size: 3.3rem;
+            color: #FFFFFF;
+            filter: drop-shadow(0 8px 16px rgba(15, 23, 42, 0.22));
+            transition: transform 0.3s ease;
+        }
+        .sky-card:hover .project-banner i {
+            transform: scale(1.12) rotate(-5deg);
+        }
+
+        /* Ikon Sertifikat */
+        .cert-icon-box {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            display: grid;
+            place-items: center;
+            font-size: 1.55rem;
+            color: #FFFFFF;
+            flex-shrink: 0;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.14);
+        }
+
+        /* Utilitas Animasi */
+        .is-hidden { display: none !important; }
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .section-padding { padding-top: 4.5rem; padding-bottom: 4.5rem; }
+
+        /* =================================================================
+           5. TRANSISI PERBUKITAN & ZONA KONTAK / FOOTER
+        ================================================================= */
+        .meadow-hills-divider {
+            position: relative;
+            width: 100%;
+            line-height: 0;
+            margin-top: 2rem;
+            overflow: hidden;
+        }
+        .meadow-hills-divider svg {
+            display: block;
+            width: 100%;
+            height: auto;
+            min-height: 110px;
+        }
+        .hill-back-path {
+            fill: var(--hill-back);
+            transition: fill 0.6s ease;
+        }
+        .hill-front-path {
+            fill: var(--hill-front);
+            transition: fill 0.6s ease;
+        }
+
+        .meadow-zone {
+            background: var(--meadow-zone-bg);
+            position: relative;
+            padding-top: 2rem;
+            padding-bottom: 2.2rem;
+            transition: background 0.6s ease;
+        }
+        .meadow-heading { color: var(--zone-heading-color); }
+        .meadow-sub { color: var(--zone-sub-color); }
+
+        .flower-accent {
+            display: inline-block;
+            animation: swayFlower 3.5s ease-in-out infinite alternate;
+            transform-origin: bottom center;
+            transition: opacity 0.5s ease;
+        }
+        [data-bs-theme="dark"] .flower-accent { opacity: 0.2; }
+
+        @keyframes swayFlower {
+            0% { transform: rotate(-6deg); }
+            100% { transform: rotate(6deg); }
+        }
+
+        /* Input Form */
+        .sky-input {
+            background: var(--input-bg);
+            border: 1.5px solid var(--input-border);
+            border-radius: 16px;
+            padding: 0.78rem 1rem;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+        .sky-input:focus {
+            background: var(--input-bg);
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 0.22rem rgba(14, 165, 233, 0.2);
+            color: var(--text-primary);
+        }
+
+        /* Modal */
+        .modal-content.sky-modal {
+            background: var(--modal-bg);
+            backdrop-filter: blur(18px);
+            border: 1.5px solid var(--glass-border);
+            border-radius: 24px;
+            box-shadow: 0 28px 60px rgba(0, 0, 0, 0.25);
+            color: var(--text-primary);
+        }
+    </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#mainNavbar" data-bs-offset="110" tabindex="0">
+
+    <!-- =================================================================
+         LAYER LATAR: SIANG (AWAN & MATAHARI) / MALAM (BINTANG & BULAN)
+    ================================================================= -->
+    <div class="sky-backdrop" aria-hidden="true">
+        <!-- Mode Siang -->
+        <div class="day-layer">
+            <div class="sun-glow"></div>
+            <div class="cloud-layer" data-speed="0.035" style="top: 8%; left: 4%;">
+                <svg class="cloud-svg" style="--duration: 34s; --delay: -4s;" width="220" height="90" viewBox="0 0 220 90" fill="none">
+                    <path d="M48 80H174C194.987 80 212 64.33 212 45C212 26.86 197.02 11.93 177.8 10.17C170.5 3.85 160.8 0 150 0C132.4 0 117.2 10.35 110.2 25.3C104.7 21.3 97.9 19 90.5 19C73.65 19 59.8 31.8 57.3 48.3C54.3 47.45 51.2 47 48 47C29.22 47 14 54.39 14 63.5C14 72.61 29.22 80 48 80Z" fill="#FFFFFF" fill-opacity="0.95"/>
+                </svg>
+            </div>
+            <div class="cloud-layer" data-speed="0.05" style="top: 16%; right: 6%;">
+                <svg class="cloud-svg" style="--duration: 42s; --delay: -16s;" width="260" height="100" viewBox="0 0 260 100" fill="none">
+                    <path d="M62 90H202C227.4 90 248 72.1 248 50C248 29.1 229.6 11.9 206 10.2C197 3.8 185.4 0 173 0C152 0 133.8 11.8 125.4 28.8C118.8 24.4 110.8 21.8 102 21.8C81.8 21.8 65.2 36.2 62.2 54.8C58.8 53.9 55.2 53.5 51.5 53.5C30.8 53.5 14 61.7 14 71.8C14 81.9 35.5 90 62 90Z" fill="#FFFFFF" fill-opacity="0.9"/>
+                </svg>
+            </div>
+            <div class="cloud-layer" data-speed="0.025" style="top: 46%; left: 30%;">
+                <svg class="cloud-svg" style="--duration: 48s; --delay: -10s;" width="180" height="72" viewBox="0 0 180 72" fill="none">
+                    <path d="M40 65H142C159.7 65 174 52.5 174 37C174 22.3 161.2 10.2 144.8 9C138.6 3.4 130.4 0 121.5 0C106.8 0 94.1 8.4 88.2 20.5C83.6 17.4 77.9 15.6 71.8 15.6C57.6 15.6 46 25.8 43.9 39C41.5 38.4 39 38 36.4 38C21.8 38 10 44.1 10 51.5C10 58.9 23.4 65 40 65Z" fill="#FFFFFF" fill-opacity="0.7"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Mode Malam -->
+        <div class="night-layer">
+            <canvas id="starfieldCanvas"></canvas>
+            <div class="crescent-moon"></div>
+        </div>
+    </div>
+
+    <!-- =================================================================
+         NAVBAR MENGAMBANG: BRAND MARL.IO + LOGO KUCING MELAMBAI + TOGGLE
+    ================================================================= -->
+    <div class="navbar-floating-wrap">
+        <nav id="mainNavbar" class="navbar navbar-expand-lg navbar-sky">
+            <div class="container-fluid px-1 px-md-2">
+                <!-- Brand Marl.io dengan Ikon Kucing SVG Melambai -->
+                <a class="navbar-brand d-flex align-items-center gap-2 text-deep" href="#beranda">
+                    <span class="brand-cat-badge" title="Meow! Halo dari Marl.io">
+                        <svg width="30" height="30" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <!-- Telinga Kucing -->
+                            <path d="M9 14L10.5 6.5L16 11.5" fill="#FFFFFF"/>
+                            <path d="M27 14L25.5 6.5L20 11.5" fill="#FFFFFF"/>
+                            <path d="M10.5 13L11.5 8.5L14.8 11.5" fill="#FDA4AF"/>
+                            <path d="M25.5 13L24.5 8.5L21.2 11.5" fill="#FDA4AF"/>
+                            <!-- Kepala & Badan Kucing -->
+                            <ellipse cx="18" cy="18.5" rx="9.5" ry="8" fill="#FFFFFF"/>
+                            <path d="M10.5 29C10.5 24.8 13.8 22.5 18 22.5C22.2 22.5 25.5 24.8 25.5 29V31H10.5V29Z" fill="#FFFFFF"/>
+                            <!-- Mata & Hidung -->
+                            <circle cx="14.6" cy="17.8" r="1.4" fill="#1E293B"/>
+                            <circle cx="21.4" cy="17.8" r="1.4" fill="#1E293B"/>
+                            <circle cx="14.1" cy="17.3" r="0.45" fill="#FFFFFF"/>
+                            <circle cx="20.9" cy="17.3" r="0.45" fill="#FFFFFF"/>
+                            <path d="M17.2 20L18.8 20L18 21Z" fill="#FB7185"/>
+                            <!-- Mulut Senyum -->
+                            <path d="M16 21.5C16.7 22.3 17.5 22.2 18 21.4C18.5 22.2 19.3 22.3 20 21.5" stroke="#1E293B" stroke-width="1.1" stroke-linecap="round"/>
+                            <!-- Tangan Melambai (Animasi CSS) -->
+                            <g class="cat-paw-wave">
+                                <path d="M26 22C28.8 20.8 31 18.2 31.3 15.8C31.5 14.3 30.2 13.2 28.8 13.8C27.5 14.4 26.8 16.5 25.2 19.5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.6"/>
+                                <circle cx="29.5" cy="15.3" r="1" fill="#FDA4AF"/>
+                            </g>
+                        </svg>
+                    </span>
+                    <span class="fw-extrabold fs-5">Marl<span class="text-accent">.io</span></span>
+                </a>
+
+                <div class="d-flex align-items-center gap-2 order-lg-3">
+                    <span class="clock-badge font-mono d-none d-sm-inline-flex align-items-center gap-1" id="navClockWIB">
+                        <i class="bi bi-clock-fill"></i> --:-- WIB
+                    </span>
+                    <button type="button" id="themeToggleBtn" class="theme-toggle-btn" title="Ganti Mode Siang / Malam" aria-label="Ganti Mode Siang / Malam">
+                        <i class="bi bi-moon-stars-fill" id="themeToggleIcon"></i>
+                    </button>
+                    <button class="navbar-toggler border-0 shadow-none text-deep" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Buka navigasi">
+                        <i class="bi bi-list fs-3"></i>
+                    </button>
+                </div>
+
+                <div class="collapse navbar-collapse order-lg-2 justify-content-center mt-3 mt-lg-0" id="navbarContent">
+                    <ul class="navbar-nav gap-1">
+                        <li class="nav-item"><a class="nav-link active" href="#beranda">Beranda</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#projek">Projek</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#sertifikat">Sertifikat</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#kontak">Kontak</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <main>
+        <!-- =================================================================
+             1. HERO SECTION & KARTU PROFIL SINGKAT (DENGAN FOTO)
+        ================================================================= -->
+        <section id="beranda" class="section-padding pt-5">
+            <div class="container py-lg-2">
+                <div class="row g-4 align-items-center">
+                    <!-- Kiri: Headline -->
+                    <div class="col-lg-5 reveal visible">
+                        <div class="d-inline-flex align-items-center gap-2 px-3 py-2 rounded-pill sky-card mb-4 small fw-semibold text-deep" style="border-radius: 999px;">
+                            <span class="rounded-circle bg-success d-inline-block flex-shrink-0" style="width: 9px; height: 9px; box-shadow: 0 0 8px rgba(34,197,94,0.85);"></span>
+                            <span>Siap bekerja sama dan berkolaborasi &bull; klik ikon untuk ubah mode</span>
+                        </div>
+
+                        <h1 class="hero-title mb-3">
+                            Halo! Saya<br>
+                            <span class="text-accent">Umar</span> &mdash; Merakit<br>
+                            <span class="text-accent-2">Web &amp; Keamanan</span>
+                        </h1>
+
+                        <p class="fs-5 fw-semibold text-soft mb-3">
+                            &gt; <span id="typewriterText" class="text-deep"></span><span class="typewriter-cursor"></span>
+                        </p>
+
+                        <p class="text-soft fs-6 mb-4">
+                            Selamat datang di <strong>Umarfolio</strong>. Jelajahi berbagai proyek pengembangan web Laravel, skrip Python, sertifikat pelatihan, dan cara menghubungi saya.
+                        </p>
+
+                        <div class="d-flex flex-wrap gap-3">
+                            <a href="#projek" class="btn btn-accent d-inline-flex align-items-center gap-2">
+                                <i class="bi bi-rocket-takeoff-fill"></i> Lihat Projek
+                            </a>
+                            <a href="https://github.com/itzmarr" target="_blank" rel="noopener" class="btn btn-soft d-inline-flex align-items-center gap-2">
+                                <i class="bi bi-github"></i> GitHub
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Kanan: Kartu Profil Singkat (Teks di Kiri, Foto di Kanan) -->
+                    <div class="col-lg-7 reveal visible">
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <div class="sky-card p-4">
+                                    <div class="d-flex flex-column flex-sm-row align-items-center align-items-sm-start gap-4">
+                                        <!-- Kiri: Teks Profil Singkat -->
+                                        <div class="flex-grow-1">
+                                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                                <div>
+                                                    <span class="tech-chip mb-2">Profil Singkat</span>
+                                                    <h2 class="h4 fw-extrabold text-deep mb-0">Developer &amp; Tech Explorer</h2>
+                                                </div>
+                                                <i class="bi bi-stars fs-3 text-accent d-none d-sm-inline"></i>
+                                            </div>
+                                            <p class="small text-soft mb-3" style="line-height: 1.7;">
+                                                Mahasiswa S1 Teknologi Informasi di Telkom University Jakarta, berusia 21 tahun, dengan ketertarikan pada bidang Cybersecurity dan Web Development. Memiliki pengetahuan dasar PHP, Laravel, MySQL, Linux, dan Networking. Memiliki hobi bela diri (Martial Arts) dan berenang. Saya senang mempelajari hal baru, terbuka untuk berkolaborasi, siap bekerja sama dalam tim, serta berkontribusi dan membantu dalam berbagai kesempatan.
+                                            </p>
+                                            <div class="d-flex flex-wrap gap-2">
+                                                <span class="tech-chip"><i class="bi bi-bootstrap-fill"></i>Bootstrap 5</span>
+                                                <span class="tech-chip"><i class="bi bi-filetype-py"></i>Python</span>
+                                                <span class="tech-chip alt"><i class="bi bi-layers-fill"></i>Laravel</span>
+                                                <span class="tech-chip"><i class="bi bi-filetype-php"></i>PHP</span>
+                                                <span class="tech-chip alt"><i class="bi bi-braces-asterisk"></i>Golang</span>
+                                                <span class="tech-chip"><i class="bi bi-cup-hot-fill"></i>Java</span>
+                                                <span class="tech-chip alt"><i class="bi bi-cpu-fill"></i>Arduino</span>
+                                                <span class="tech-chip"><i class="bi bi-code-square"></i>C++</span>
+                                            </div>
+                                        </div>
+
+                                        <!-- Kanan: Foto Profil -->
+                                        <div class="profile-photo-frame">
+                                            <img src="WhatsApp Image 2026-12-28 at 23.18.16.jpeg" alt="Foto Profil Umar" onerror="this.src='https://placehold.co/320x420/0EA5E9/FFFFFF?text=Foto+Umar';">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-6">
+                                <div class="sky-card p-3 text-center h-100">
+                                    <div class="display-6 fw-extrabold text-accent">6<span class="text-accent-2">+</span></div>
+                                    <div class="small fw-semibold text-soft mt-1">Projek Pilihan</div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="sky-card p-3 text-center h-100">
+                                    <div class="display-6 fw-extrabold text-accent-2">4<span class="text-accent">+</span></div>
+                                    <div class="small fw-semibold text-soft mt-1">Sertifikat Aktif</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             2. BAGIAN PROJEK (FILTER: SEMUA, WEB, PYTHON, LAINNYA)
+        ================================================================= -->
+        <section id="projek" class="section-padding">
+            <div class="container">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4 reveal">
+                    <div>
+                        <span class="tech-chip mb-2"><i class="bi bi-grid-fill"></i> Karya &amp; Website</span>
+                        <h2 class="display-6 fw-extrabold text-deep mb-0">Projek yang Pernah Dibuat</h2>
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-2" id="projectFilters">
+                        <button type="button" class="filter-pill active" data-filter="all">Semua</button>
+                        <button type="button" class="filter-pill" data-filter="web">Web</button>
+                        <button type="button" class="filter-pill" data-filter="python">Python</button>
+                        <button type="button" class="filter-pill" data-filter="lainnya">Lainnya</button>
+                    </div>
+                </div>
+
+                <div class="row g-4" id="projectsGrid">
+                    <!-- Projek Baru 1: Laravel Sistem Laundry -->
+                    <div class="col-md-6 col-lg-4 filter-item reveal" data-category="web">
+                        <div class="sky-card h-100 p-3 d-flex flex-column">
+                            <div class="project-banner banner-laundry mb-3">
+                                <i class="bi bi-droplet-half"></i>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="tech-chip">Web App / Laravel</span>
+                                <span class="font-mono small text-soft">2026</span>
+                            </div>
+                            <h3 class="h5 fw-bold text-deep">Laravel Sistem Laundry</h3>
+                            <p class="small text-soft flex-grow-1">
+                                Aplikasi manajemen laundry berbasis Laravel untuk mengelola pesanan pelanggan, status pencucian, hitung berat/tarif otomatis, dan cetak nota.
+                            </p>
+                            <div class="d-flex gap-2 mt-2">
+                                <button class="btn btn-soft btn-sm flex-grow-1"
+                                    data-bs-toggle="modal" data-bs-target="#projectModal"
+                                    data-title="Laravel Sistem Laundry"
+                                    data-category="Web App / Laravel & MySQL"
+                                    data-year="2026"
+                                    data-desc="Aplikasi manajemen laundry berbasis Laravel untuk mengelola pesanan pelanggan, status pencucian, hitung berat/tarif otomatis, dan cetak nota."
+                                    data-stack="PHP, Laravel, MySQL, Bootstrap 5, Blade"
+                                    data-highlights="Manajemen data pelanggan & pesanan|Pelacakan status pencucian real-time|Perhitungan berat dan tarif otomatis|Cetak nota transaksi yang rapi">
+                                    <i class="bi bi-eye-fill me-1 text-accent"></i> Detail
+                                </button>
+                                <a href="https://github.com/itzmarr" target="_blank" rel="noopener" class="btn btn-accent btn-sm px-3 d-inline-flex align-items-center" title="Lihat di GitHub">
+                                    <i class="bi bi-github"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Projek Baru 2: Laravel Sistem Pembukuan -->
+                    <div class="col-md-6 col-lg-4 filter-item reveal" data-category="web">
+                        <div class="sky-card h-100 p-3 d-flex flex-column">
+                            <div class="project-banner banner-book mb-3">
+                                <i class="bi bi-journal-bookmark-fill"></i>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="tech-chip alt">Web App / Laravel</span>
+                                <span class="font-mono small text-soft">2026</span>
+                            </div>
+                            <h3 class="h5 fw-bold text-deep">Laravel Sistem Pembukuan</h3>
+                            <p class="small text-soft flex-grow-1">
+                                Sistem pencatatan keuangan dan pembukuan pemasukan/pengeluaran harian dengan rekap laporan otomatis dan filter periode.
+                            </p>
+                            <div class="d-flex gap-2 mt-2">
+                                <button class="btn btn-soft btn-sm flex-grow-1"
+                                    data-bs-toggle="modal" data-bs-target="#projectModal"
+                                    data-title="Laravel Sistem Pembukuan"
+                                    data-category="Web App / Laravel & MySQL"
+                                    data-year="2026"
+                                    data-desc="Sistem pencatatan keuangan dan pembukuan pemasukan/pengeluaran harian dengan rekap laporan otomatis dan filter periode."
+                                    data-stack="PHP, Laravel, MySQL, Bootstrap 5, JavaScript"
+                                    data-highlights="Pencatatan pemasukan & pengeluaran harian|Rekap saldo & laporan otomatis|Filter data berdasarkan periode tanggal|Antarmuka dashboard bersih & responsif">
+                                    <i class="bi bi-eye-fill me-1 text-accent"></i> Detail
+                                </button>
+                                <a href="https://github.com/itzmarr" target="_blank" rel="noopener" class="btn btn-accent btn-sm px-3 d-inline-flex align-items-center" title="Lihat di GitHub">
+                                    <i class="bi bi-github"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Projek Baru 3: Python Kalkulator -->
+                    <div class="col-md-6 col-lg-4 filter-item reveal" data-category="python">
+                        <div class="sky-card h-100 p-3 d-flex flex-column">
+                            <div class="project-banner banner-calc mb-3">
+                                <i class="bi bi-calculator-fill"></i>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="tech-chip">Python / Desktop/CLI</span>
+                                <span class="font-mono small text-soft">2025</span>
+                            </div>
+                            <h3 class="h5 fw-bold text-deep">Python Kalkulator</h3>
+                            <p class="small text-soft flex-grow-1">
+                                Aplikasi kalkulator interaktif menggunakan Python dengan operasi aritmatika dasar hingga lanjutan dan antarmuka bersih.
+                            </p>
+                            <div class="d-flex gap-2 mt-2">
+                                <button class="btn btn-soft btn-sm flex-grow-1"
+                                    data-bs-toggle="modal" data-bs-target="#projectModal"
+                                    data-title="Python Kalkulator"
+                                    data-category="Python / Desktop/CLI"
+                                    data-year="2025"
+                                    data-desc="Aplikasi kalkulator interaktif menggunakan Python dengan operasi aritmatika dasar hingga lanjutan dan antarmuka bersih."
+                                    data-stack="Python, Tkinter / CLI, Math Module"
+                                    data-highlights="Operasi aritmatika dasar & lanjutan|Validasi input untuk mencegah error pembagian nol|Ringan dan cepat dijalankan|Kode modular & mudah dipelajari">
+                                    <i class="bi bi-eye-fill me-1 text-accent"></i> Detail
+                                </button>
+                                <a href="https://github.com/itzmarr" target="_blank" rel="noopener" class="btn btn-accent btn-sm px-3 d-inline-flex align-items-center" title="Lihat di GitHub">
+                                    <i class="bi bi-github"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Projek 4: Studio TTS Indonesia -->
+                    <div class="col-md-6 col-lg-4 filter-item reveal" data-category="web">
+                        <div class="sky-card h-100 p-3 d-flex flex-column">
+                            <div class="project-banner banner-tts mb-3">
+                                <i class="bi bi-soundwave"></i>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="tech-chip">Web App</span>
+                                <span class="font-mono small text-soft">2026</span>
+                            </div>
+                            <h3 class="h5 fw-bold text-deep">Studio TTS Indonesia</h3>
+                            <p class="small text-soft flex-grow-1">
+                                Aplikasi web Text-to-Speech Bahasa Indonesia dengan pilihan profil suara, emosi, input narasi panjang, dan ekspor langsung ke MP3.
+                            </p>
+                            <div class="d-flex gap-2 mt-2">
+                                <button class="btn btn-soft btn-sm flex-grow-1"
+                                    data-bs-toggle="modal" data-bs-target="#projectModal"
+                                    data-title="Studio TTS Indonesia"
+                                    data-category="Web App"
+                                    data-year="2026"
+                                    data-desc="Antarmuka studio Text-to-Speech Bahasa Indonesia untuk kreator konten dengan pilihan suara, intonasi, dan ekspor MP3."
+                                    data-stack="HTML5, Bootstrap 5, JavaScript, Web Audio API"
+                                    data-highlights="Pilihan profil suara & emosi narasi|Mendukung teks panjang|Ekspor audio langsung ke MP3|Tampilan bersih dan responsif">
+                                    <i class="bi bi-eye-fill me-1 text-accent"></i> Detail
+                                </button>
+                                <a href="https://github.com/itzmarr" target="_blank" rel="noopener" class="btn btn-accent btn-sm px-3 d-inline-flex align-items-center" title="Lihat di GitHub">
+                                    <i class="bi bi-github"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Projek 5: Alarm Gerak Arduino PIR + LCD -->
+                    <div class="col-md-6 col-lg-4 filter-item reveal" data-category="lainnya">
+                        <div class="sky-card h-100 p-3 d-flex flex-column">
+                            <div class="project-banner banner-iot mb-3">
+                                <i class="bi bi-radar"></i>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="tech-chip alt">Hardware / IoT</span>
+                                <span class="font-mono small text-soft">2024</span>
+                            </div>
+                            <h3 class="h5 fw-bold text-deep">Alarm Gerak Arduino PIR + LCD</h3>
+                            <p class="small text-soft flex-grow-1">
+                                Prototipe sistem keamanan ruangan dengan sensor gerak PIR, buzzer peringatan, dan layar LCD 16x2 secara langsung.
+                            </p>
+                            <div class="d-flex gap-2 mt-2">
+                                <button class="btn btn-soft btn-sm flex-grow-1"
+                                    data-bs-toggle="modal" data-bs-target="#projectModal"
+                                    data-title="Alarm Gerak Arduino PIR + LCD"
+                                    data-category="Hardware / IoT"
+                                    data-year="2024"
+                                    data-desc="Rangkaian mikrokontroler Arduino yang mendeteksi pergerakan dengan sensor PIR, menampilkan status pada LCD 16x2, dan membunyikan buzzer."
+                                    data-stack="Arduino Uno, C/C++ Embedded, Sensor PIR, LCD 16x2"
+                                    data-highlights="Deteksi gerakan inframerah (PIR)|Tampilan status di LCD 16x2|Respon bunyi buzzer instan|Rangkaian ringkas dan hemat daya">
+                                    <i class="bi bi-eye-fill me-1 text-accent"></i> Detail
+                                </button>
+                                <a href="https://github.com/itzmarr" target="_blank" rel="noopener" class="btn btn-accent btn-sm px-3 d-inline-flex align-items-center" title="Lihat di GitHub">
+                                    <i class="bi bi-github"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Projek 6: Sistem Rumah Sakit C++ -->
+                    <div class="col-md-6 col-lg-4 filter-item reveal" data-category="lainnya">
+                        <div class="sky-card h-100 p-3 d-flex flex-column">
+                            <div class="project-banner banner-cpp mb-3">
+                                <i class="bi bi-hospital-fill"></i>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="tech-chip alt">Sistem / C++</span>
+                                <span class="font-mono small text-soft">2025</span>
+                            </div>
+                            <h3 class="h5 fw-bold text-deep">Sistem Rumah Sakit C++</h3>
+                            <p class="small text-soft flex-grow-1">
+                                Aplikasi konsol berbasis Multi Linked List (Doubly Linked List) untuk mengelola relasi data dokter, pasien, dan rekam medis.
+                            </p>
+                            <div class="d-flex gap-2 mt-2">
+                                <button class="btn btn-soft btn-sm flex-grow-1"
+                                    data-bs-toggle="modal" data-bs-target="#projectModal"
+                                    data-title="Sistem Rumah Sakit C++"
+                                    data-category="Sistem / C++"
+                                    data-year="2025"
+                                    data-desc="Implementasi struktur data C++ menggunakan Multi Linked List (Doubly Linked List) untuk memodelkan relasi dokter dan pasien secara dinamis."
+                                    data-stack="C++, Doubly Linked List, Multi Linked List, Pointer"
+                                    data-highlights="Relasi dinamis dokter dan pasien|Fitur tambah, cari, dan hapus data|Manajemen memori berbasis pointer|Menu konsol rapi">
+                                    <i class="bi bi-eye-fill me-1 text-accent"></i> Detail
+                                </button>
+                                <a href="https://github.com/itzmarr" target="_blank" rel="noopener" class="btn btn-accent btn-sm px-3 d-inline-flex align-items-center" title="Lihat di GitHub">
+                                    <i class="bi bi-github"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             3. BAGIAN SERTIFIKAT (INTERAKTIF + FILTER + MODAL PREVIEW)
+        ================================================================= -->
+        <section id="sertifikat" class="section-padding pt-4">
+            <div class="container">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4 reveal">
+                    <div>
+                        <span class="tech-chip alt mb-2"><i class="bi bi-patch-check-fill"></i> Pencapaian</span>
+                        <h2 class="display-6 fw-extrabold text-deep mb-0">Sertifikat &amp; Pelatihan</h2>
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-2" id="certFilters">
+                        <button type="button" class="filter-pill active" data-cert-filter="all">Semua</button>
+                        <button type="button" class="filter-pill" data-cert-filter="web">Web Dev</button>
+                        <button type="button" class="filter-pill" data-cert-filter="algo">Algoritma &amp; Data</button>
+                        <button type="button" class="filter-pill" data-cert-filter="net">Jaringan &amp; Cyber</button>
+                    </div>
+                </div>
+
+                <div class="row g-4" id="certsGrid">
+                    <div class="col-md-6 cert-item reveal" data-cert-cat="web">
+                        <div class="sky-card p-4 h-100 d-flex gap-3 align-items-start">
+                            <div class="cert-icon-box" style="background: linear-gradient(135deg, #0EA5E9, #56CCF2);">
+                                <i class="bi bi-code-slash"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <span class="small fw-bold text-accent">Web Dev</span>
+                                    <span class="font-mono small text-soft">2025</span>
+                                </div>
+                                <h3 class="h5 fw-bold text-deep mb-1">Web Development with Laravel</h3>
+                                <p class="small text-soft mb-3">BuildWith Workshop &bull; ID: <span class="font-mono fw-semibold text-deep">WEB-LAR-2025-312</span></p>
+                                <button class="btn btn-sm btn-soft py-1 px-3"
+                                    data-bs-toggle="modal" data-bs-target="#certModal"
+                                    data-title="Web Development with Laravel"
+                                    data-issuer="BuildWith Workshop"
+                                    data-year="2025"
+                                    data-id="WEB-LAR-2025-312"
+                                    data-topic="Membangun aplikasi web full-stack menggunakan arsitektur MVC Laravel, autentikasi, serta manajemen database MySQL.">
+                                    <i class="bi bi-award-fill text-accent me-1"></i> Pratinjau Sertifikat
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 cert-item reveal" data-cert-cat="algo">
+                        <div class="sky-card p-4 h-100 d-flex gap-3 align-items-start">
+                            <div class="cert-icon-box" style="background: linear-gradient(135deg, #22C55E, #7ED957);">
+                                <i class="bi bi-diagram-3-fill"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <span class="small fw-bold text-accent-2">Algoritma &amp; Data</span>
+                                    <span class="font-mono small text-soft">2025</span>
+                                </div>
+                                <h3 class="h5 fw-bold text-deep mb-1">Data Structures &amp; Algorithms in C++</h3>
+                                <p class="small text-soft mb-3">Academic Informatics Lab &bull; ID: <span class="font-mono fw-semibold text-deep">DSA-CPP-2025-084</span></p>
+                                <button class="btn btn-sm btn-soft py-1 px-3"
+                                    data-bs-toggle="modal" data-bs-target="#certModal"
+                                    data-title="Data Structures & Algorithms in C++"
+                                    data-issuer="Academic Informatics Lab"
+                                    data-year="2025"
+                                    data-id="DSA-CPP-2025-084"
+                                    data-topic="Implementasi Doubly/Multi Linked List, Tree, Graph, serta analisis kompleksitas waktu dan ruang menggunakan bahasa C++.">
+                                    <i class="bi bi-award-fill text-accent-2 me-1"></i> Pratinjau Sertifikat
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 cert-item reveal" data-cert-cat="net">
+                        <div class="sky-card p-4 h-100 d-flex gap-3 align-items-start">
+                            <div class="cert-icon-box" style="background: linear-gradient(135deg, #38BDF8, #818CF8);">
+                                <i class="bi bi-shield-check"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <span class="small fw-bold text-accent">Jaringan &amp; Cyber</span>
+                                    <span class="font-mono small text-soft">2025</span>
+                                </div>
+                                <h3 class="h5 fw-bold text-deep mb-1">Computer Networks &amp; Cryptography</h3>
+                                <p class="small text-soft mb-3">Cyber Security Academy &bull; ID: <span class="font-mono fw-semibold text-deep">NET-CRY-2025-190</span></p>
+                                <button class="btn btn-sm btn-soft py-1 px-3"
+                                    data-bs-toggle="modal" data-bs-target="#certModal"
+                                    data-title="Computer Networks & Cryptography"
+                                    data-issuer="Cyber Security Academy"
+                                    data-year="2025"
+                                    data-id="NET-CRY-2025-190"
+                                    data-topic="Pemahaman dasar protokol jaringan komputer, Linux, fungsi hashing SHA-256, dan keamanan komunikasi berbasis web.">
+                                    <i class="bi bi-award-fill text-accent me-1"></i> Pratinjau Sertifikat
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 cert-item reveal" data-cert-cat="net">
+                        <div class="sky-card p-4 h-100 d-flex gap-3 align-items-start">
+                            <div class="cert-icon-box" style="background: linear-gradient(135deg, #56B847, #3E9634);">
+                                <i class="bi bi-gear-wide-connected"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <span class="small fw-bold text-accent-2">Jaringan &amp; Cyber</span>
+                                    <span class="font-mono small text-soft">2026</span>
+                                </div>
+                                <h3 class="h5 fw-bold text-deep mb-1">IT Service Management &amp; Design</h3>
+                                <p class="small text-soft mb-3">ITSM Institute &bull; ID: <span class="font-mono fw-semibold text-deep">ITSM-SD-2026-041</span></p>
+                                <button class="btn btn-sm btn-soft py-1 px-3"
+                                    data-bs-toggle="modal" data-bs-target="#certModal"
+                                    data-title="IT Service Management & Design"
+                                    data-issuer="ITSM Institute"
+                                    data-year="2026"
+                                    data-id="ITSM-SD-2026-041"
+                                    data-topic="Prinsip manajemen layanan TI, peningkatan kualitas pengalaman pengguna (UX), dan perancangan alur layanan digital yang efektif.">
+                                    <i class="bi bi-award-fill text-accent-2 me-1"></i> Pratinjau Sertifikat
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             TRANSISI PERBUKITAN (HIJAU BERBUNGA DI SIANG / SILUET DI MALAM)
+        ================================================================= -->
+        <div class="meadow-hills-divider" aria-hidden="true">
+            <svg viewBox="0 0 1440 220" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <path class="hill-back-path" d="M0,120 C220,30 460,180 720,95 C980,10 1220,145 1440,70 L1440,220 L0,220 Z"/>
+                <g class="flower-accent">
+                    <circle cx="195" cy="96" r="5" fill="#FFFFFF"/>
+                    <circle cx="195" cy="96" r="2.2" fill="#FACC15"/>
+                </g>
+                <g class="flower-accent" style="animation-delay: -1s;">
+                    <circle cx="670" cy="112" r="5.5" fill="#FFFFFF"/>
+                    <circle cx="670" cy="112" r="2.4" fill="#FB7185"/>
+                </g>
+                <g class="flower-accent" style="animation-delay: -2s;">
+                    <circle cx="1120" cy="95" r="5" fill="#FEF08A"/>
+                    <circle cx="1120" cy="95" r="2.2" fill="#F97316"/>
+                </g>
+                <path class="hill-front-path" d="M0,155 C280,210 540,95 860,150 C1140,198 1300,115 1440,138 L1440,220 L0,220 Z"/>
+                <circle class="flower-accent" cx="310" cy="176" r="4.5" fill="#FFFFFF"/>
+                <circle class="flower-accent" cx="940" cy="166" r="5" fill="#FDE047"/>
+                <circle class="flower-accent" cx="1290" cy="146" r="4.5" fill="#FECDD3"/>
+            </svg>
+        </div>
+
+        <!-- =================================================================
+             4. BAGIAN KONTAK & FOOTER
+        ================================================================= -->
+        <section id="kontak" class="meadow-zone">
+            <div class="container pb-4">
+                <div class="text-center mb-5 reveal">
+                    <span class="tech-chip bg-white bg-opacity-75 mb-2"><i class="bi bi-chat-heart-fill"></i> Mari Terhubung</span>
+                    <h2 class="display-6 fw-extrabold meadow-heading mb-2">Kontak &amp; Kolaborasi</h2>
+                    <p class="meadow-sub mb-0 mx-auto" style="max-width: 540px;">
+                        Terbuka untuk berkolaborasi, berdiskusi seputar Web Development &amp; Cybersecurity, atau mengerjakan projek bersama.
+                    </p>
+                </div>
+
+                <div class="row g-4 align-items-stretch">
+                    <div class="col-lg-5 reveal">
+                        <div class="d-flex flex-column gap-3 h-100">
+                            <div class="sky-card p-4">
+                                <span class="small fw-bold text-accent d-block mb-1">EMAIL LANGSUNG</span>
+                                <div class="d-flex align-items-center justify-content-between gap-2 flex-wrap">
+                                    <a href="mailto:umareofmar@gmail.com" id="emailAddress" class="font-mono fs-6 fw-bold text-deep text-decoration-none">umareofmar@gmail.com</a>
+                                    <button type="button" id="copyEmailBtn" class="btn btn-sm btn-accent-2 px-3 py-1">
+                                        <i class="bi bi-clipboard me-1"></i> Salin
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="sky-card p-4">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <span class="small fw-bold text-accent-2 d-block mb-1">LOKASI &amp; WAKTU</span>
+                                        <h3 class="h5 fw-bold text-deep mb-1">Jakarta, Indonesia</h3>
+                                        <p class="small text-soft mb-0">Telkom University Jakarta &bull; WIB (UTC+7)</p>
+                                    </div>
+                                    <i class="bi bi-geo-alt-fill fs-3 text-accent"></i>
+                                </div>
+                                <hr class="my-3 opacity-25">
+                                <div class="font-mono fs-4 fw-bold text-accent" id="liveClockWIB">--:--:-- WIB</div>
+                            </div>
+
+                            <div class="sky-card p-4 flex-grow-1">
+                                <span class="small fw-bold text-accent d-block mb-3">MEDIA SOSIAL</span>
+                                <div class="d-grid gap-2">
+                                    <a href="https://github.com/itzmarr" target="_blank" rel="noopener noreferrer" class="btn btn-soft text-start d-flex justify-content-between align-items-center">
+                                        <span><i class="bi bi-github me-2"></i>GitHub (@itzmarr)</span>
+                                        <i class="bi bi-arrow-up-right text-accent"></i>
+                                    </a>
+                                    <a href="https://www.linkedin.com/in/umar-alatas/" target="_blank" rel="noopener noreferrer" class="btn btn-soft text-start d-flex justify-content-between align-items-center">
+                                        <span><i class="bi bi-linkedin me-2 text-accent"></i>LinkedIn (Umar Alatas)</span>
+                                        <i class="bi bi-arrow-up-right text-accent"></i>
+                                    </a>
+                                    <a href="https://www.instagram.com/uerboimarc/" target="_blank" rel="noopener noreferrer" class="btn btn-soft text-start d-flex justify-content-between align-items-center">
+                                        <span><i class="bi bi-instagram me-2 text-danger"></i>Instagram (@uerboimarc)</span>
+                                        <i class="bi bi-arrow-up-right text-accent"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-7 reveal">
+                        <div class="sky-card p-4 p-md-5 h-100">
+                            <span class="small fw-bold text-accent-2 d-block mb-1">FORM PESAN</span>
+                            <h3 class="h4 fw-bold text-deep mb-4">Kirim Pesan Cepat</h3>
+
+                            <form id="contactForm" class="needs-validation" novalidate>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label for="inputNama" class="form-label small fw-semibold text-soft">Nama Lengkap</label>
+                                        <input type="text" class="form-control sky-input" id="inputNama" placeholder="Nama Anda" required>
+                                        <div class="invalid-feedback small">Silakan isi nama Anda terlebih dahulu.</div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="inputEmail" class="form-label small fw-semibold text-soft">Alamat Email</label>
+                                        <input type="email" class="form-control sky-input" id="inputEmail" placeholder="nama@email.com" required>
+                                        <div class="invalid-feedback small">Masukkan alamat email yang valid.</div>
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="inputSubjek" class="form-label small fw-semibold text-soft">Subjek</label>
+                                        <input type="text" class="form-control sky-input" id="inputSubjek" placeholder="Kolaborasi Projek / Tanya Jawab" required>
+                                        <div class="invalid-feedback small">Subjek pesan wajib diisi.</div>
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="inputPesan" class="form-label small fw-semibold text-soft">Pesan</label>
+                                        <textarea class="form-control sky-input" id="inputPesan" rows="5" placeholder="Tulis pesan atau ide Anda di sini..." required></textarea>
+                                        <div class="invalid-feedback small">Tuliskan pesan Anda sebelum mengirim.</div>
+                                    </div>
+                                    <div class="col-12 mt-3">
+                                        <button type="submit" class="btn btn-accent-2 w-100 py-3 d-flex justify-content-center align-items-center gap-2">
+                                            <i class="bi bi-send-fill"></i> Kirim Pesan Sekarang
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer class="container border-top border-white border-opacity-25 pt-4 mt-4">
+                <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small meadow-heading fw-medium">
+                    <div>&copy; 2026 Umarfolio made with <span class="text-danger">❤️</span></div>
+                    <div class="d-flex align-items-center gap-3 flex-wrap justify-content-center">
+                        <a href="mailto:umareofmar@gmail.com" class="meadow-heading text-decoration-none fw-bold">
+                            <i class="bi bi-envelope-fill me-1"></i>umareofmar@gmail.com
+                        </a>
+                        <a href="https://github.com/itzmarr" target="_blank" rel="noopener noreferrer" class="meadow-heading text-decoration-none fw-bold">
+                            <i class="bi bi-github me-1"></i>GitHub
+                        </a>
+                        <a href="https://www.linkedin.com/in/umar-alatas/" target="_blank" rel="noopener noreferrer" class="meadow-heading text-decoration-none fw-bold">
+                            <i class="bi bi-linkedin me-1"></i>LinkedIn
+                        </a>
+                        <a href="https://www.instagram.com/uerboimarc/" target="_blank" rel="noopener noreferrer" class="meadow-heading text-decoration-none fw-bold">
+                            <i class="bi bi-instagram me-1"></i>Instagram
+                        </a>
+                        <a href="#beranda" class="meadow-heading text-decoration-none fw-bold">
+                            Ke atas <i class="bi bi-arrow-up-circle-fill ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </footer>
+        </section>
+    </main>
+
+    <!-- =================================================================
+         MODAL DETAIL PROJEK
+    ================================================================= -->
+    <div class="modal fade" id="projectModal" tabindex="-1" aria-labelledby="projectModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content sky-modal">
+                <div class="modal-header border-0 pb-0">
+                    <div>
+                        <span id="modalProjCat" class="tech-chip d-inline-flex mb-1">Kategori</span>
+                        <h5 class="modal-title fw-extrabold text-deep" id="projectModalLabel">Judul Projek</h5>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                </div>
+                <div class="modal-body">
+                    <p id="modalProjDesc" class="text-soft mb-4"></p>
+                    <div class="mb-3">
+                        <span class="small fw-bold text-accent-2 d-block mb-2">FITUR &amp; SOROTAN UTAMA</span>
+                        <ul id="modalProjHighlights" class="list-unstyled mb-0 d-grid gap-2"></ul>
+                    </div>
+                    <div>
+                        <span class="small fw-bold text-accent d-block mb-2">TEKNOLOGI YANG DIGUNAKAN</span>
+                        <div id="modalProjStack" class="d-flex flex-wrap gap-2"></div>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 pt-0">
+                    <span id="modalProjYear" class="font-mono small text-soft me-auto">Tahun: 2026</span>
+                    <a href="https://github.com/itzmarr" target="_blank" rel="noopener" class="btn btn-soft btn-sm px-3">
+                        <i class="bi bi-github me-1"></i> Source Code
+                    </a>
+                    <button type="button" class="btn btn-accent btn-sm px-4" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================================
+         MODAL PRATINJAU SERTIFIKAT
+    ================================================================= -->
+    <div class="modal fade" id="certModal" tabindex="-1" aria-labelledby="certModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content sky-modal">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-bold text-deep" id="certModalLabel">Pratinjau Sertifikat</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="p-4 rounded-4 text-center mb-3 border border-info border-opacity-25" style="background: var(--chip-bg);">
+                        <i class="bi bi-award-fill display-3 text-accent d-block mb-2"></i>
+                        <h4 id="certModalTitle" class="h5 fw-extrabold text-deep mb-1">Judul Sertifikat</h4>
+                        <div id="certModalIssuer" class="small fw-bold text-accent-2 mb-2">Penerbit</div>
+                        <span class="badge rounded-pill bg-white text-dark font-mono shadow-sm px-3 py-2">ID: <span id="certModalId">---</span></span>
+                    </div>
+                    <p id="certModalTopic" class="small text-soft mb-0"></p>
+                </div>
+                <div class="modal-footer border-0 pt-0">
+                    <span id="certModalYear" class="font-mono small text-soft me-auto"></span>
+                    <button type="button" class="btn btn-accent-2 btn-sm px-4" data-bs-dismiss="modal">
+                        <i class="bi bi-check-circle-fill me-1"></i> Terverifikasi
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifikasi Global -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1080;">
+        <div id="liveToast" class="toast align-items-center border-0 rounded-4 shadow-lg sky-card" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body fw-semibold d-flex align-items-center gap-2 text-deep" id="toastMessage">
+                    Notifikasi berhasil.
+                </div>
+                <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Tutup"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5.3 JS Bundle via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Theme Toggle Siang / Malam (Tersimpan di localStorage)
+            const htmlEl = document.documentElement;
+            const themeBtn = document.getElementById('themeToggleBtn');
+            const themeIcon = document.getElementById('themeToggleIcon');
+
+            function applyTheme(theme) {
+                htmlEl.setAttribute('data-bs-theme', theme);
+                themeIcon.className = theme === 'dark' ? 'bi bi-sun-fill text-warning' : 'bi bi-moon-stars-fill';
+                localStorage.setItem('marlio-theme', theme);
+            }
+
+            const savedTheme = localStorage.getItem('marlio-theme') || 'light';
+            applyTheme(savedTheme);
+
+            themeBtn.addEventListener('click', () => {
+                const next = htmlEl.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+                applyTheme(next);
+            });
+
+            // 2. Canvas Bintang Berkelip & Bintang Jatuh (Mode Malam)
+            const canvas = document.getElementById('starfieldCanvas');
+            const ctx = canvas.getContext('2d');
+            let stars = [];
+            let shootingStars = [];
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+                stars = Array.from({ length: Math.min(180, Math.floor((canvas.width * canvas.height) / 9000)) }, () => ({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    r: Math.random() * 1.6 + 0.3,
+                    alpha: Math.random(),
+                    speed: Math.random() * 0.015 + 0.005
+                }));
+            }
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            function spawnShootingStar() {
+                if (Math.random() < 0.012 && shootingStars.length < 2) {
+                    shootingStars.push({
+                        x: Math.random() * canvas.width * 0.8,
+                        y: Math.random() * canvas.height * 0.35,
+                        len: Math.random() * 90 + 60,
+                        speed: Math.random() * 8 + 7,
+                        opacity: 1
+                    });
+                }
+            }
+
+            function drawStars() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                stars.forEach((s) => {
+                    s.alpha += s.speed;
+                    if (s.alpha >= 1 || s.alpha <= 0.15) s.speed = -s.speed;
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(241, 245, 249, ${s.alpha})`;
+                    ctx.fill();
+                });
+
+                spawnShootingStar();
+                for (let i = shootingStars.length - 1; i >= 0; i--) {
+                    const st = shootingStars[i];
+                    const grad = ctx.createLinearGradient(st.x, st.y, st.x - st.len, st.y - st.len * 0.45);
+                    grad.addColorStop(0, `rgba(255, 255, 255, ${st.opacity})`);
+                    grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+                    ctx.beginPath();
+                    ctx.moveTo(st.x, st.y);
+                    ctx.lineTo(st.x - st.len, st.y - st.len * 0.45);
+                    ctx.strokeStyle = grad;
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+                    st.x += st.speed;
+                    st.y += st.speed * 0.45;
+                    st.opacity -= 0.018;
+                    if (st.opacity <= 0) shootingStars.splice(i, 1);
+                }
+                requestAnimationFrame(drawStars);
+            }
+            drawStars();
+
+            // 3. Parallax Awan (Mode Siang)
+            const clouds = document.querySelectorAll('.cloud-layer');
+            window.addEventListener('mousemove', (e) => {
+                const ox = e.clientX - window.innerWidth / 2;
+                const oy = e.clientY - window.innerHeight / 2;
+                clouds.forEach((c) => {
+                    const speed = parseFloat(c.dataset.speed) || 0.03;
+                    c.style.transform = `translate(${ox * speed}px, ${oy * speed}px)`;
+                });
+            });
+
+            // 4. Toast Helper
+            const toastInstance = new bootstrap.Toast(document.getElementById('liveToast'), { delay: 3200 });
+            function showToast(message) {
+                document.getElementById('toastMessage').innerHTML = `<i class="bi bi-check-circle-fill text-accent-2"></i><span>${message}</span>`;
+                toastInstance.show();
+            }
+
+            // 5. Typewriter Effect
+            const roles = [
+                'Mahasiswa TI Telkom University Jakarta',
+                'Cybersecurity & Web Development Enthusiast',
+                'PHP • Laravel • MySQL • Linux • Networking'
+            ];
+            const twEl = document.getElementById('typewriterText');
+            let rIdx = 0, cIdx = 0, del = false;
+            (function typeLoop() {
+                const cur = roles[rIdx];
+                cIdx += del ? -1 : 1;
+                twEl.textContent = cur.substring(0, cIdx);
+                let spd = del ? 30 : 60;
+                if (!del && cIdx === cur.length) { spd = 1800; del = true; }
+                else if (del && cIdx === 0) { del = false; rIdx = (rIdx + 1) % roles.length; spd = 400; }
+                setTimeout(typeLoop, spd);
+            })();
+
+            // 6. Filter Projek
+            const projPills = document.querySelectorAll('#projectFilters .filter-pill');
+            const projItems = document.querySelectorAll('#projectsGrid .filter-item');
+            projPills.forEach((pill) => {
+                pill.addEventListener('click', () => {
+                    projPills.forEach((p) => p.classList.remove('active'));
+                    pill.classList.add('active');
+                    const f = pill.dataset.filter;
+                    projItems.forEach((item) => {
+                        item.classList.toggle('is-hidden', f !== 'all' && !item.dataset.category.split(' ').includes(f));
+                    });
+                });
+            });
+
+            // 7. Filter Sertifikat
+            const certPills = document.querySelectorAll('#certFilters .filter-pill');
+            const certItems = document.querySelectorAll('#certsGrid .cert-item');
+            certPills.forEach((pill) => {
+                pill.addEventListener('click', () => {
+                    certPills.forEach((p) => p.classList.remove('active'));
+                    pill.classList.add('active');
+                    const f = pill.dataset.certFilter;
+                    certItems.forEach((item) => {
+                        item.classList.toggle('is-hidden', f !== 'all' && item.dataset.certCat !== f);
+                    });
+                });
+            });
+
+            // 8. Modal Projek & Sertifikat
+            document.getElementById('projectModal').addEventListener('show.bs.modal', (e) => {
+                const b = e.relatedTarget;
+                document.getElementById('projectModalLabel').textContent = b.dataset.title;
+                document.getElementById('modalProjCat').textContent = b.dataset.category;
+                document.getElementById('modalProjDesc').textContent = b.dataset.desc;
+                document.getElementById('modalProjYear').textContent = 'Tahun: ' + b.dataset.year;
+                const ul = document.getElementById('modalProjHighlights');
+                ul.innerHTML = b.dataset.highlights.split('|').map((pt) =>
+                    `<li class="d-flex align-items-start gap-2 small text-deep"><i class="bi bi-check-circle-fill text-accent-2 mt-1"></i><span>${pt}</span></li>`
+                ).join('');
+                document.getElementById('modalProjStack').innerHTML = b.dataset.stack.split(',').map((t) =>
+                    `<span class="tech-chip">${t.trim()}</span>`
+                ).join('');
+            });
+
+            document.getElementById('certModal').addEventListener('show.bs.modal', (e) => {
+                const b = e.relatedTarget;
+                document.getElementById('certModalTitle').textContent = b.dataset.title;
+                document.getElementById('certModalIssuer').textContent = b.dataset.issuer;
+                document.getElementById('certModalId').textContent = b.dataset.id;
+                document.getElementById('certModalYear').textContent = 'Tahun Terbit: ' + b.dataset.year;
+                document.getElementById('certModalTopic').textContent = b.dataset.topic;
+            });
+
+            // 9. Jam WIB Real-time
+            function updateClockWIB() {
+                const full = new Intl.DateTimeFormat('id-ID', {
+                    timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+                }).format(new Date()).replace(/\./g, ':');
+                document.getElementById('navClockWIB').innerHTML = `<i class="bi bi-clock-fill"></i> ${full.slice(0, 5)} WIB`;
+                document.getElementById('liveClockWIB').textContent = `${full} WIB`;
+            }
+            updateClockWIB();
+            setInterval(updateClockWIB, 1000);
+
+            // 10. Salin Email Cepat
+            document.getElementById('copyEmailBtn').addEventListener('click', () => {
+                const ta = document.createElement('textarea');
+                ta.value = document.getElementById('emailAddress').textContent.trim();
+                document.body.appendChild(ta);
+                ta.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('Email berhasil disalin ke clipboard!');
+                } catch {
+                    showToast('Gagal menyalin email.');
+                }
+                document.body.removeChild(ta);
+            });
+
+            // 11. Form Kontak Validation
+            const form = document.getElementById('contactForm');
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (!form.checkValidity()) {
+                    e.stopPropagation();
+                    form.classList.add('was-validated');
+                    return;
+                }
+                showToast(`Terima kasih, ${document.getElementById('inputNama').value.trim()}! Pesan Anda terkirim.`);
+                form.reset();
+                form.classList.remove('was-validated');
+            });
+
+            // 12. Scroll Reveal & Auto-collapse Mobile Navbar
+            const obs = new IntersectionObserver((entries) => {
+                entries.forEach((en) => {
+                    if (en.isIntersecting) { en.target.classList.add('visible'); obs.unobserve(en.target); }
+                });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.reveal').forEach((el) => obs.observe(el));
+
+            const bsCollapse = document.getElementById('navbarContent');
+            document.querySelectorAll('#navbarContent .nav-link').forEach((link) => {
+                link.addEventListener('click', () => {
+                    if (bsCollapse.classList.contains('show')) new bootstrap.Collapse(bsCollapse).hide();
+                });
+            });
+        });
+    </script>
+</body>
+</html>
